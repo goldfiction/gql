@@ -3,12 +3,7 @@
 # ----
 
 # jigs for dummy v0.1
-n=null
-u=undefined
-l=console.log
-le=console.error
-lt=console.trace
-q=require
+n=null; u=undefined; l=console.log; le=console.error; lt=console.trace; q=require;
 defaultCB=(e,r) -> if e then le e  # this is a default universal callback Jerish always wanted
 
 # handle email
@@ -29,8 +24,7 @@ module.exports=@a
 #   [msg]: message to log
 #   [cb]: callback
 l2=(msg=n,cb=defaultCB)-> 
-  l msg
-  email {text:msg,to:_f.to},cb
+  l msg; try email({text:msg,to:_f.to},cb) catch e then
 
 # a.log
 # input:
@@ -42,9 +36,8 @@ l2=(msg=n,cb=defaultCB)->
 #   always async callback e,msg
 @a.l=(msg=n,o={},cb=n)->
   if !msg
-    if cb then cb "no message" else msg
+    if cb then return cb "no message" else return msg
   if msg.stack then l2 msg.stack else l2 msg
-  if cb then cb n,msg
-  msg
+  if cb then return cb n,msg else return msg
 
 #eof

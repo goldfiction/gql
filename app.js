@@ -5,7 +5,7 @@
   // ----
 
   // jigs for dummy v0.1
-  var _f, defaultCB, emailit, getFrom, gqemail, l, l2, le, n, q, u;
+  var _f, defaultCB, email, getFrom, gqemail, l, l2, le, lt, n, q, u;
 
   n = null;
 
@@ -14,6 +14,8 @@
   l = console.log;
 
   le = console.error;
+
+  lt = console.trace;
 
   q = require;
 
@@ -24,10 +26,10 @@
   };
 
   
-  // handle gqemail
+  // handle email
   gqemail = q("gqemail");
 
-  emailit = gqemail._emailit;
+  email = gqemail._emailit;
 
   getFrom = function() {
     var e;
@@ -55,27 +57,24 @@
   //   [msg]: message to log
   //   [cb]: callback
   l2 = function(msg = n, cb = defaultCB) {
+    var e;
     l(msg);
-    return emailit({
-      text: msg,
-      to: _f.to
-    }, cb);
+    try {
+      return email({
+        text: msg,
+        to: _f.to
+      }, cb);
+    } catch (error) {
+      e = error;
+    }
   };
 
-  // a.log
-  // input:
-  //   [msg]: either message to log or error message object with support for error.stack printing
-  //   [o]: no use
-  //   [cb]: callback supported
-  // output:
-  //   always sync return msg
-  //   always async callback e,msg
   this.a.l = function(msg = n, o = {}, cb = n) {
     if (!msg) {
       if (cb) {
-        cb("no message");
+        return cb("no message");
       } else {
-        msg;
+        return msg;
       }
     }
     if (msg.stack) {
@@ -84,9 +83,10 @@
       l2(msg);
     }
     if (cb) {
-      cb(n, msg);
+      return cb(n, msg);
+    } else {
+      return msg;
     }
-    return msg;
   };
 
   //eof

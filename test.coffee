@@ -26,13 +26,17 @@ f "test some function related to error messaging",(f)->
     ddd
   catch e
     # this line prints error
-    l(e)
+    l e
     # this line prints stack trace
-    l(e.stack)
+    l e.stack
     # this line prints error.message
-    l(e.message)
+    l e.message
     # this line output Trace without yielding an error
     console.trace 'Current execution path'
+  f n
+
+f "should be able to log null",(f)->
+  try a.l n catch e then f e
   f n
 
 xf "should be able to get a.b",(f)->
@@ -42,8 +46,8 @@ xf "should be able to fail a.b",(f)->
   f !(a.b!="abcd")  # use this to done(falsey); done is ok when it is done(false) and yield error when it is done(true)
 
 f "should be able to log msg",(f)->
-  a.l("abc")
-  f(n)
+  a.l "abc"
+  f n
 
 g n,(e,r)->    # use this to doRun
   #r.result.fail==0&&a.run()

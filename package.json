@@ -1,6 +1,6 @@
 {
   "name": "gqlforlogging",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Either log a message or error logging with support for error.stack printing and email developer the error content if email option available.",
   "repository": "https://github.com/goldfiction/gql.git",
   "contributors": [
